@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
+<!-- saved from url=(0162)file:///C:/Users/shine/Documents/Codex/2026-09-02/zo/outputs/2026-09-02-%EA%B1%B4%ED%8C%8C%EB%A6%AC-%EC%BA%90%EB%A6%AD%ED%84%B0%EB%BD%91%EA%B8%B0-10%EB%AA%85.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>사다리 타기 봇 — 건파이어 리본(Gunfire Reborn)</title>
 <style>
@@ -626,11 +626,24 @@
 <div class="card section active" id="sec-team">
   <p class="notice">이름을 입력하고 Enter 또는 추가 버튼을 눌러주세요 (2명 이상)</p>
   <div class="input-row">
-    <input type="text" id="nameInput" placeholder="이름 입력..." maxlength="8"
-      onkeydown="if(event.key==='Enter')addName()">
+    <input type="text" id="nameInput" placeholder="이름 입력..." maxlength="8" onkeydown="if(event.key===&#39;Enter&#39;)addName()">
     <button onclick="addName()">추가</button>
   </div>
-  <div class="name-grid" id="nameTags"></div>
+  <div class="name-grid" id="nameTags"><span class="name-tag">은둥
+      <button onclick="removeName(0)" title="삭제">×</button>
+    </span><span class="name-tag">민석
+      <button onclick="removeName(1)" title="삭제">×</button>
+    </span><span class="name-tag">비슈
+      <button onclick="removeName(2)" title="삭제">×</button>
+    </span><span class="name-tag">민우
+      <button onclick="removeName(3)" title="삭제">×</button>
+    </span><span class="name-tag">초록
+      <button onclick="removeName(4)" title="삭제">×</button>
+    </span><span class="name-tag">은교
+      <button onclick="removeName(5)" title="삭제">×</button>
+    </span><span class="name-tag">백인
+      <button onclick="removeName(6)" title="삭제">×</button>
+    </span></div>
   <div class="team-count-picker">
     <span>팀 개수</span>
     <button class="active" data-count="2" onclick="setTeamCount(2)">2팀</button>
@@ -648,11 +661,24 @@
 <div class="card section" id="sec-char">
   <p class="notice">참여자 이름을 입력하세요 (1명 이상)</p>
   <div class="input-row">
-    <input type="text" id="charNameInput" placeholder="이름 입력..." maxlength="8"
-      onkeydown="if(event.key==='Enter')addCharName()">
+    <input type="text" id="charNameInput" placeholder="이름 입력..." maxlength="8" onkeydown="if(event.key===&#39;Enter&#39;)addCharName()">
     <button onclick="addCharName()">추가</button>
   </div>
-  <div class="name-grid" id="charNameTags"></div>
+  <div class="name-grid" id="charNameTags"><span class="name-tag">은둥
+      <button onclick="removeCharName(0)" title="삭제">×</button>
+    </span><span class="name-tag">민석
+      <button onclick="removeCharName(1)" title="삭제">×</button>
+    </span><span class="name-tag">비슈
+      <button onclick="removeCharName(2)" title="삭제">×</button>
+    </span><span class="name-tag">민우
+      <button onclick="removeCharName(3)" title="삭제">×</button>
+    </span><span class="name-tag">초록
+      <button onclick="removeCharName(4)" title="삭제">×</button>
+    </span><span class="name-tag">은교
+      <button onclick="removeCharName(5)" title="삭제">×</button>
+    </span><span class="name-tag">백인
+      <button onclick="removeCharName(6)" title="삭제">×</button>
+    </span></div>
 
   <div class="divider"></div>
   <p class="notice">배정할 캐릭터 선택 (클릭으로 포함/제외)</p>
@@ -660,7 +686,77 @@
     <button onclick="selectAllChars()">전체 선택</button>
     <button onclick="deselectAllChars()">전체 해제</button>
   </div>
-  <div class="char-grid" id="charGrid"></div>
+  <div class="char-grid" id="charGrid">
+    <div class="char-card selected" id="cc0" onclick="toggleChar(0)">
+      <img src="./사다리 타기 봇 — 건파이어 리본(Gunfire Reborn)_files/BG_Hero_Cat.webp" alt="프린스" style="width:52px;height:52px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 4px;" onerror="this.style.display=&#39;none&#39;;this.insertAdjacentHTML(&#39;afterend&#39;,&#39;&lt;span style=\&#39;font-size:31px\&#39;&gt;👑&lt;/span&gt;&#39;);">
+      <div class="ko">프린스</div>
+      <div class="en">Crown Prince</div>
+    </div>
+    <div class="char-card selected" id="cc1" onclick="toggleChar(1)">
+      <img src="./사다리 타기 봇 — 건파이어 리본(Gunfire Reborn)_files/BG_Hero_Dog.webp" alt="아오바이" style="width:52px;height:52px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 4px;" onerror="this.style.display=&#39;none&#39;;this.insertAdjacentHTML(&#39;afterend&#39;,&#39;&lt;span style=\&#39;font-size:31px\&#39;&gt;🐻&lt;/span&gt;&#39;);">
+      <div class="ko">아오바이</div>
+      <div class="en">Ao Bai</div>
+    </div>
+    <div class="char-card selected" id="cc2" onclick="toggleChar(2)">
+      <img src="./사다리 타기 봇 — 건파이어 리본(Gunfire Reborn)_files/BG_Hero_Bird.webp" alt="세이엔" style="width:52px;height:52px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 4px;" onerror="this.style.display=&#39;none&#39;;this.insertAdjacentHTML(&#39;afterend&#39;,&#39;&lt;span style=\&#39;font-size:31px\&#39;&gt;🦊&lt;/span&gt;&#39;);">
+      <div class="ko">세이엔</div>
+      <div class="en">Qing Yan</div>
+    </div>
+    <div class="char-card selected" id="cc3" onclick="toggleChar(3)">
+      <img src="./사다리 타기 봇 — 건파이어 리본(Gunfire Reborn)_files/BG_Hero_Tiger.webp" alt="레이루오" style="width:52px;height:52px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 4px;" onerror="this.style.display=&#39;none&#39;;this.insertAdjacentHTML(&#39;afterend&#39;,&#39;&lt;span style=\&#39;font-size:31px\&#39;&gt;⚡&lt;/span&gt;&#39;);">
+      <div class="ko">레이루오</div>
+      <div class="en">Lei Luo</div>
+    </div>
+    <div class="char-card selected" id="cc4" onclick="toggleChar(4)">
+      <img src="./사다리 타기 봇 — 건파이어 리본(Gunfire Reborn)_files/BG_Hero_Bunny.webp" alt="피치" style="width:52px;height:52px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 4px;" onerror="this.style.display=&#39;none&#39;;this.insertAdjacentHTML(&#39;afterend&#39;,&#39;&lt;span style=\&#39;font-size:31px\&#39;&gt;🍑&lt;/span&gt;&#39;);">
+      <div class="ko">피치</div>
+      <div class="en">Tao</div>
+    </div>
+    <div class="char-card " id="cc5" onclick="toggleChar(5)">
+      <img src="./사다리 타기 봇 — 건파이어 리본(Gunfire Reborn)_files/BG_Hero_Turtle.webp" alt="천세" style="width:52px;height:52px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 4px;" onerror="this.style.display=&#39;none&#39;;this.insertAdjacentHTML(&#39;afterend&#39;,&#39;&lt;span style=\&#39;font-size:31px\&#39;&gt;🐢&lt;/span&gt;&#39;);">
+      <div class="ko">천세</div>
+      <div class="en">Qian Sui</div>
+    </div>
+    <div class="char-card selected" id="cc6" onclick="toggleChar(6)">
+      <img src="./사다리 타기 봇 — 건파이어 리본(Gunfire Reborn)_files/BG_Hero_Monkey.webp" alt="행자" style="width:52px;height:52px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 4px;" onerror="this.style.display=&#39;none&#39;;this.insertAdjacentHTML(&#39;afterend&#39;,&#39;&lt;span style=\&#39;font-size:31px\&#39;&gt;🐒&lt;/span&gt;&#39;);">
+      <div class="ko">행자</div>
+      <div class="en">Xing Zhe</div>
+    </div>
+    <div class="char-card selected" id="cc7" onclick="toggleChar(7)">
+      <img src="./사다리 타기 봇 — 건파이어 리본(Gunfire Reborn)_files/BG_Hero_Fox.webp" alt="리" style="width:52px;height:52px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 4px;" onerror="this.style.display=&#39;none&#39;;this.insertAdjacentHTML(&#39;afterend&#39;,&#39;&lt;span style=\&#39;font-size:31px\&#39;&gt;🔥&lt;/span&gt;&#39;);">
+      <div class="ko">리</div>
+      <div class="en">Li</div>
+    </div>
+    <div class="char-card selected" id="cc8" onclick="toggleChar(8)">
+      <img src="./사다리 타기 봇 — 건파이어 리본(Gunfire Reborn)_files/BG_Hero_Owl.webp" alt="아울" style="width:52px;height:52px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 4px;" onerror="this.style.display=&#39;none&#39;;this.insertAdjacentHTML(&#39;afterend&#39;,&#39;&lt;span style=\&#39;font-size:31px\&#39;&gt;🦉&lt;/span&gt;&#39;);">
+      <div class="ko">아울</div>
+      <div class="en">Zi Xiao</div>
+    </div>
+    <div class="char-card selected" id="cc9" onclick="toggleChar(9)">
+      <img src="./사다리 타기 봇 — 건파이어 리본(Gunfire Reborn)_files/BG_Hero_Red_Panda.webp" alt="나인" style="width:52px;height:52px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 4px;" onerror="this.style.display=&#39;none&#39;;this.insertAdjacentHTML(&#39;afterend&#39;,&#39;&lt;span style=\&#39;font-size:31px\&#39;&gt;9️⃣&lt;/span&gt;&#39;);">
+      <div class="ko">나인</div>
+      <div class="en">Nona</div>
+    </div>
+    <div class="char-card selected" id="cc10" onclick="toggleChar(10)">
+      <img src="./사다리 타기 봇 — 건파이어 리본(Gunfire Reborn)_files/BG_Hero_Goat.webp" alt="린" style="width:52px;height:52px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 4px;" onerror="this.style.display=&#39;none&#39;;this.insertAdjacentHTML(&#39;afterend&#39;,&#39;&lt;span style=\&#39;font-size:31px\&#39;&gt;❄️&lt;/span&gt;&#39;);">
+      <div class="ko">린</div>
+      <div class="en">Lyn</div>
+    </div>
+    <div class="char-card selected" id="cc11" onclick="toggleChar(11)">
+      <img src="./사다리 타기 봇 — 건파이어 리본(Gunfire Reborn)_files/BG_Hero_Squirrel.webp" alt="묵큐" style="width:52px;height:52px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 4px;" onerror="this.style.display=&#39;none&#39;;this.insertAdjacentHTML(&#39;afterend&#39;,&#39;&lt;span style=\&#39;font-size:31px\&#39;&gt;🐱&lt;/span&gt;&#39;);">
+      <div class="ko">묵큐</div>
+      <div class="en">Momo</div>
+    </div>
+    <div class="char-card selected" id="cc12" onclick="toggleChar(12)">
+      <img src="./사다리 타기 봇 — 건파이어 리본(Gunfire Reborn)_files/BG_Hero_Doe.webp" alt="요요" style="width:52px;height:52px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 4px;" onerror="this.style.display=&#39;none&#39;;this.insertAdjacentHTML(&#39;afterend&#39;,&#39;&lt;span style=\&#39;font-size:31px\&#39;&gt;🌀&lt;/span&gt;&#39;);">
+      <div class="ko">요요</div>
+      <div class="en">Yoyo</div>
+    </div>
+    <div class="char-card " id="cc13" onclick="toggleChar(13)">
+      <img src="./사다리 타기 봇 — 건파이어 리본(Gunfire Reborn)_files/BG_Hero_Lion.webp" alt="창결" style="width:52px;height:52px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 4px;" onerror="this.style.display=&#39;none&#39;;this.insertAdjacentHTML(&#39;afterend&#39;,&#39;&lt;span style=\&#39;font-size:31px\&#39;&gt;🦅&lt;/span&gt;&#39;);">
+      <div class="ko">창결</div>
+      <div class="en">Cang Jue</div>
+    </div></div>
 
   <button class="btn-primary" onclick="runRandomDirect()">🎲 랜덤 캐릭터 뽑기</button>
   <div class="reset-row">
@@ -680,7 +776,7 @@ const CHARS = [
   { en:'Crown Prince', ko:'프린스',  icon:'👑', role:'원소',  wiki:'Crown_Prince' },
   { en:'Ao Bai',       ko:'아오바이', icon:'🐻', role:'근접',  wiki:'Ao_Bai' },
   { en:'Qing Yan',     ko:'세이엔',  icon:'🦊', role:'폭발',  wiki:'Qing_Yan' },
-  { en:'Lei Luo',      ko:'레이로우', icon:'⚡', role:'번개',  wiki:'Lei_Luo' },
+  { en:'Lei Luo',      ko:'레이루오', icon:'⚡', role:'번개',  wiki:'Lei_Luo' },
   { en:'Tao',          ko:'피치',    icon:'🍑', role:'독',    wiki:'Tao' },
   { en:'Qian Sui',     ko:'천세',    icon:'🐢', role:'방어',  wiki:'Qian_Sui' },
   { en:'Xing Zhe',     ko:'행자',    icon:'🐒', role:'민첩',  wiki:'Xing_Zhe' },
@@ -1046,14 +1142,14 @@ function runCharLadder(){
   });
 }
 
-/* ── 바로 랜덤 뽑기 (최대 6명) ── */
+/* ── 바로 랜덤 뽑기 (최대 10명) ── */
 function runRandomDirect(){
   if(charNames.length<1){
     document.getElementById('charMsg').textContent='이름을 1명 이상 입력해 주세요';
     return;
   }
-  if(charNames.length>6){
-    document.getElementById('charMsg').textContent='최대 6명까지 가능해요';
+  if(charNames.length>10){
+    document.getElementById('charMsg').textContent='최대 10명까지 가능해요';
     return;
   }
   const pool=[...selectedChars].map(i=>CHARS[i]);
@@ -1168,5 +1264,6 @@ function runRoulette(name, pool){
   spin();
 }
 </script>
-</body>
-</html>
+
+
+</body></html>
