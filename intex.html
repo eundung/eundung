@@ -1271,17 +1271,17 @@ function runRandomDirect(){
     return;
   }
   const pool=[...selectedChars].map(i=>CHARS[i]);
-  if(pool.length<charNames.length){
-    document.getElementById('charMsg').textContent=`선택한 캐릭터(${pool.length}개)가 참여자(${charNames.length}명)보다 적어요`;
-    return;
-  }
+  if (!pool.length) return;
 
   document.getElementById('ladderChar').style.display='none';
   document.getElementById('charMsg').textContent='🎰 뽑는 중...';
   document.getElementById('charResult').innerHTML='';
   const runId=++charRunId;
 
-  const assigned=shuffle(pool).slice(0,charNames.length);
+  const assigned = [];
+  while (assigned.length < charNames.length) {
+    assigned.push(...shuffle(pool).slice(0, charNames.length - assigned.length));
+  }
   const cards=charNames.map((n,i)=>({name:n, char:null, pool:shuffle(pool), tick:0}));
 
   const totalTicks=22;
